@@ -43,10 +43,6 @@ body { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro
 .shot-stack img { display: block; width: 54px; height: 54px; max-width: 100%; max-height: 100%; aspect-ratio: 1; object-fit: contain; border-radius: 14px; }
 .about-copy strong { font-weight: 760; }
 .contact > p:not(.overline) { max-width: 800px; }
-.contact-copy-wrap { display: inline-flex; align-items: center; gap: 10px; }
-.contact-copy { padding: 0; border: 0; background: transparent; font: inherit; cursor: pointer; }
-.contact-copy:hover { color: #fff; }
-.contact-copy-status { color: #8ee6c1; font-size: 12px; }
 .wechat-card { width: min(100%, 430px); margin: 36px 0 0; padding: 14px; display: flex; align-items: center; gap: 18px; border: 1px solid rgba(255, 255, 255, .14); border-radius: 24px; background: rgba(255, 255, 255, .07); }
 .wechat-card img { flex: 0 0 170px; width: 170px; height: 170px; object-fit: contain; border-radius: 16px; background: #fff; }
 .wechat-card figcaption { display: grid; gap: 8px; }
@@ -102,7 +98,6 @@ body { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro
   .hero-lead, .hero-cn, .featured-lead, .about-copy p, .contact > p:not(.overline) { overflow-wrap: anywhere; }
   .service-card h3, .app-card h3 { max-width: 100%; overflow-wrap: anywhere; }
   .contact-actions .text-link { max-width: 100%; overflow-wrap: anywhere; }
-  .contact-copy-wrap { max-width: 100%; flex-wrap: wrap; }
   .wechat-card { width: 100%; max-width: 100%; }
   .wechat-card figcaption { min-width: 0; }
   .wechat-card span { overflow-wrap: anywhere; }
