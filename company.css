@@ -135,14 +135,14 @@ html:lang(en) h2 { font-weight: 400; font-size: clamp(38px,3.9vw,58px); }
 .featured .store-arrow svg { width: 17px; height: 17px; }
 .focuslock a { background: var(--butter); }
 .duocue a { background: var(--blush); }
-.ratepilot a { background: var(--sky); }
+.lifelog a { background: var(--sky); }
 .screen { grid-column: 1/-1; align-self: end; height: clamp(182px,16vw,246px); margin-top: 14px; }
 .screen img {
   width: min(77%,235px); height: auto; margin: auto; border: 6px solid #242423;
   border-radius: 15% / 7.1%; transform: rotate(-6deg); background: var(--ink);
 }
 .duocue .screen img { transform: rotate(4deg); }
-.ratepilot .screen img { transform: rotate(-3deg); }
+.lifelog .screen img { transform: rotate(-3deg); }
 .compact h3 { font-size: clamp(20px,1.65vw,25px); }
 .compact .icon { width: 50px; }
 .maker, .quote, .reach, .faq { display: grid; grid-template-columns: 2fr 3fr; gap: 8%; }
