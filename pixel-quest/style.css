@@ -94,3 +94,8 @@ canvas { display: block; width: 100%; height: 100%; image-rendering: pixelated; 
   .pixel-badge { font-size: 9px; padding: 2px 6px; }
   .primary-button { padding: 5px 14px; }
 }
+
+html:lang(en) .intro h2 { font-weight: 400; }
+html:lang(en) .overlay-panel p { text-wrap: pretty; }
+html:lang(en) .game-header .eyebrow { font-size: 20px; }
+@media(max-width:390px) { html:lang(en) .overlay-panel h3 { font-size: 17px; } html:lang(en) .overlay-panel p { font-size: 10px; margin-bottom: 4px; } }

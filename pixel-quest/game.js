@@ -15,6 +15,16 @@
   const pauseButton = document.getElementById('pauseButton');
   const resetButton = document.getElementById('resetButton');
 
+  const isEnglish = document.documentElement.lang === 'en';
+  const messages = isEnglish ? {
+    pause: 'Pause game', resume: 'Resume game', timeUp: 'Time is up', timeHint: 'Practice the route and try again.',
+    clearBadge: 'LEVEL CLEAR', retryBadge: 'TRY AGAIN', winTitle: 'Level cleared!', retryTitle: 'Try again?',
+    winCopy: (score, coins) => `Score: ${score}. Coins: ${coins}.`, retryCopy: 'Watch the gaps and enemies. You know the route now.'
+  } : {
+    pause: '暂停游戏', resume: '继续游戏', timeUp: '时间到啦', timeHint: '别急，熟悉路线后再跑一次。',
+    clearBadge: '闯关成功', retryBadge: '再试一次', winTitle: '漂亮过关！', retryTitle: '再跑一次？',
+    winCopy: (score, coins) => `本关得分 ${score}，金币 ${coins}。`, retryCopy: '小心坑洞和小怪，路线已经记住了。'
+  };
   const W = canvas.width;
   const H = canvas.height;
   const keys = new Set();
@@ -69,7 +79,7 @@
     startOverlay.classList.toggle('is-hidden', startImmediately);
     resultOverlay.classList.add('is-hidden');
     pauseButton.textContent = 'Ⅱ';
-    pauseButton.setAttribute('aria-label', '暂停游戏');
+    pauseButton.setAttribute('aria-label', messages.pause); pauseButton.title = messages.pause;
     updateHud();
   }
 
@@ -111,7 +121,7 @@
     game.time -= dt;
     game.hitCooldown = Math.max(0, game.hitCooldown - dt);
     game.flash = Math.max(0, game.flash - dt);
-    if (game.time <= 0) { game.time = 0; game.gameOver = true; game.running = false; showResult(false, '时间到啦', '别急，熟悉路线后再跑一次。'); return; }
+    if (game.time <= 0) { game.time = 0; game.gameOver = true; game.running = false; showResult(false, messages.timeUp, messages.timeHint); return; }
 
     const player = game.player;
     const left = pressed('left'); const right = pressed('right');
@@ -155,7 +165,7 @@
   }
 
   function showResult(won, title, copy) {
-    resultBadge.textContent = won ? 'LEVEL CLEAR' : 'TRY AGAIN'; resultTitle.textContent = title || (won ? '漂亮过关！' : '再跑一次？'); resultCopy.textContent = copy || (won ? `本关得分 ${game.score}，金币 ${game.coinCount}。` : '小心坑洞和小怪，路线已经记住了。'); resultOverlay.classList.remove('is-hidden'); updateHud();
+    resultBadge.textContent = won ? messages.clearBadge : messages.retryBadge; resultTitle.textContent = title || (won ? messages.winTitle : messages.retryTitle); resultCopy.textContent = copy || (won ? messages.winCopy(game.score, game.coinCount) : messages.retryCopy); resultOverlay.classList.remove('is-hidden'); updateHud();
   }
 
   function drawBackground() {
@@ -188,7 +198,7 @@
   function loop(timestamp) { const dt = Math.min(.033, (timestamp - lastTime) / 1000 || 0); lastTime = timestamp; update(dt); requestAnimationFrame(loop); }
 
   function startGame() { game.running = true; game.paused = false; startOverlay.classList.add('is-hidden'); resultOverlay.classList.add('is-hidden'); }
-  function togglePause() { if (!game.running || game.won || game.gameOver) return; game.paused = !game.paused; pauseButton.textContent = game.paused ? '▶' : 'Ⅱ'; pauseButton.setAttribute('aria-label', game.paused ? '继续游戏' : '暂停游戏'); }
+  function togglePause() { if (!game.running || game.won || game.gameOver) return; game.paused = !game.paused; pauseButton.textContent = game.paused ? '▶' : 'Ⅱ'; pauseButton.setAttribute('aria-label', game.paused ? messages.resume : messages.pause); pauseButton.title = game.paused ? messages.resume : messages.pause; }
   document.addEventListener('keydown', (event) => { const map = { ArrowLeft: 'left', ArrowRight: 'right', a: 'left', A: 'left', d: 'right', D: 'right' }; if (map[event.key]) { keys.add(map[event.key]); event.preventDefault(); } if ([' ', 'ArrowUp', 'w', 'W'].includes(event.key)) { game.jumpQueued = true; event.preventDefault(); } if (event.key === 'p' || event.key === 'P') togglePause(); });
   document.addEventListener('keyup', (event) => { const map = { ArrowLeft: 'left', ArrowRight: 'right', a: 'left', A: 'left', d: 'right', D: 'right' }; if (map[event.key]) keys.delete(map[event.key]); });
   document.querySelectorAll('[data-key]').forEach((button) => { const key = button.dataset.key; const down = (event) => { event.preventDefault(); if (key === 'jump') game.jumpQueued = true; else touchKeys.add(key); }; const up = (event) => { event.preventDefault(); if (key !== 'jump') touchKeys.delete(key); }; button.addEventListener('pointerdown', down); button.addEventListener('pointerup', up); button.addEventListener('pointercancel', up); button.addEventListener('pointerleave', up); });

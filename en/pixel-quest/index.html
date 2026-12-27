@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#fffdf7" />
+  <meta name="description" content="Brick Quest: an original pixel-art platform game you can play in your browser." />
+  <title>Brick Quest · Playable browser game</title>
+  <link rel="icon" type="image/svg+xml" href="../../studio/sun.svg" />
+  <link rel="stylesheet" href="../../subpage.css?v=2" />
+  <link rel="stylesheet" href="../../pixel-quest/style.css?v=3" />
+  <link rel="canonical" href="https://yangmingjiuha.xyz/en/pixel-quest/" />
+  <link rel="alternate" hreflang="zh-CN" href="https://yangmingjiuha.xyz/pixel-quest/" />
+  <link rel="alternate" hreflang="en" href="https://yangmingjiuha.xyz/en/pixel-quest/" />
+</head>
+<body>
+  <div class="page-shell">
+    <header class="game-header">
+      <a class="back-link editorial-brand" href="../" aria-label="Back to the Beijing Yangming Jiuha Technology homepage"><img src="../../studio/sun.svg" width="42" height="42" alt="" /><span>Yangming Jiuha<small>← Back to homepage</small></span></a>
+      <div class="game-title">
+        <span class="title-mark" aria-hidden="true">✦</span>
+        <div><span class="eyebrow">BROWSER ARCADE / 01</span><h1>Brick Quest</h1></div>
+      </div>
+      <div class="subpage-actions game-actions"><a class="local-language" href="../../pixel-quest/" hreflang="zh-CN" lang="zh-CN" aria-label="简体中文">简体中文</a><button class="icon-button" id="pauseButton" type="button" aria-label="Pause game" title="Pause game">Ⅱ</button></div>
+    </header>
+
+    <main>
+      <section class="intro" aria-labelledby="page-title">
+        <div>
+          <p class="eyebrow">A SMALL PLAYABLE EXPERIMENT</p>
+          <h2 id="page-title">Hit blocks, <em>clear the level.</em></h2>
+        </div>
+        <p class="intro-copy">An original pixel-art side-scrolling platformer. Stomp little enemies, cross floating islands, and finish the level at the goal flag.</p>
+      </section>
+
+      <section class="game-card" aria-label="Brick Quest game area">
+        <div class="hud">
+          <div class="hud-item"><span class="hud-label">SCORE</span><strong id="score">000000</strong></div>
+          <div class="hud-item"><span class="hud-label">COINS</span><strong><span class="coin-mini">●</span> <span id="coins">00</span></strong></div>
+          <div class="hud-item"><span class="hud-label">LIVES</span><strong id="lives">♥♥♥</strong></div>
+          <div class="hud-item hud-time"><span class="hud-label">TIME</span><strong id="time">180</strong></div>
+          <button class="reset-button" id="resetButton" type="button">Restart ↻</button>
+        </div>
+
+        <div class="canvas-wrap">
+          <canvas id="gameCanvas" width="960" height="540" aria-label="Brick Quest game canvas"></canvas>
+          <div class="game-overlay" id="startOverlay">
+            <div class="overlay-panel">
+              <span class="pixel-badge">WORLD 01 · 1-1</span>
+              <h3>Ready?</h3>
+              <p>Guide your character to the goal flag. Surprises are hidden beneath the bricks.</p>
+              <button class="primary-button" id="startButton" type="button">Start adventure <span>→</span></button>
+              <div class="overlay-hint">Keyboard: ← → / A D to move · Space to jump</div>
+            </div>
+          </div>
+          <div class="game-overlay is-hidden" id="resultOverlay">
+            <div class="overlay-panel">
+              <span class="pixel-badge" id="resultBadge">LEVEL CLEAR</span>
+              <h3 id="resultTitle">Level cleared!</h3>
+              <p id="resultCopy">You completed the level.</p>
+              <button class="primary-button" id="resultButton" type="button">Play again <span>↻</span></button>
+            </div>
+          </div>
+        </div>
+
+        <div class="game-footer">
+          <div class="controls-note"><span class="key">←</span><span class="key">→</span><span>Move</span><span class="key key-wide">SPACE</span><span>Jump</span></div>
+          <p>Tip: Hit question blocks to reveal hidden coins.</p>
+        </div>
+
+        <div class="touch-controls" aria-label="Touch controls">
+          <div class="touch-group"><button class="touch-button" data-key="left" aria-label="Move left">←</button><button class="touch-button" data-key="right" aria-label="Move right">→</button></div>
+          <button class="touch-button jump-button" data-key="jump" aria-label="Jump">↑ <span>Jump</span></button>
+        </div>
+      </section>
+
+      <section class="feature-strip" aria-label="How to play">
+        <article><span class="feature-number">01</span><h3>Hit bricks</h3><p>Question blocks award coins; ordinary bricks give you a satisfying impact.</p></article>
+        <article><span class="feature-number">02</span><h3>Stomp enemies</h3><p>Land on enemies to defeat them; hitting them head-on costs one life.</p></article>
+        <article><span class="feature-number">03</span><h3>Find the flag</h3><p>Don’t just collect coins. Cross the last floating island and find the goal ahead.</p></article>
+      </section>
+    </main>
+
+    <footer class="page-footer"><span>A little browser experiment</span><a href="../">Beijing Yangming Jiuha Technology ↗</a></footer>
+  </div>
+  <script src="../../pixel-quest/game.js?v=2"></script>
+</body>
+</html>

@@ -7,8 +7,11 @@
   <meta name="description" content="砖块冒险：一个可以在浏览器里直接玩的原创像素横版平台游戏。" />
   <title>砖块冒险 · 可玩的网页小游戏</title>
   <link rel="icon" type="image/svg+xml" href="../studio/sun.svg" />
-  <link rel="stylesheet" href="../subpage.css?v=1" />
-  <link rel="stylesheet" href="style.css?v=2" />
+  <link rel="stylesheet" href="../subpage.css?v=2" />
+  <link rel="stylesheet" href="style.css?v=3" />
+  <link rel="canonical" href="https://yangmingjiuha.xyz/pixel-quest/" />
+  <link rel="alternate" hreflang="zh-CN" href="https://yangmingjiuha.xyz/pixel-quest/" />
+  <link rel="alternate" hreflang="en" href="https://yangmingjiuha.xyz/en/pixel-quest/" />
 </head>
 <body>
   <div class="page-shell">
@@ -16,15 +19,15 @@
       <a class="back-link editorial-brand" href="../" aria-label="返回北京阳明九哈科技主页"><img src="../studio/sun.svg" width="42" height="42" alt="" /><span>阳明九哈科技<small>← 返回主页</small></span></a>
       <div class="game-title">
         <span class="title-mark" aria-hidden="true">✦</span>
-        <div><span class="eyebrow">BROWSER ARCADE / 01</span><h1>砖块冒险</h1></div>
+        <div><span class="eyebrow">网页游戏 / 01</span><h1>砖块冒险</h1></div>
       </div>
-      <button class="icon-button" id="pauseButton" type="button" aria-label="暂停游戏" title="暂停游戏">Ⅱ</button>
+      <div class="subpage-actions game-actions"><a class="local-language" href="../en/pixel-quest/" hreflang="en" lang="en" aria-label="English">English</a><button class="icon-button" id="pauseButton" type="button" aria-label="暂停游戏" title="暂停游戏">Ⅱ</button></div>
     </header>
 
     <main>
       <section class="intro" aria-labelledby="page-title">
         <div>
-          <p class="eyebrow">A SMALL PLAYABLE EXPERIMENT</p>
+          <p class="eyebrow">一个可玩的小游戏</p>
           <h2 id="page-title">顶出金币，<em>一路过关。</em></h2>
         </div>
         <p class="intro-copy">一款原创像素横版闯关游戏。踩过小怪，穿过浮岛，在终点旗帜前把这一关跑完。</p>
@@ -32,10 +35,10 @@
 
       <section class="game-card" aria-label="砖块冒险游戏区">
         <div class="hud">
-          <div class="hud-item"><span class="hud-label">SCORE</span><strong id="score">000000</strong></div>
-          <div class="hud-item"><span class="hud-label">COINS</span><strong><span class="coin-mini">●</span> <span id="coins">00</span></strong></div>
-          <div class="hud-item"><span class="hud-label">LIVES</span><strong id="lives">♥♥♥</strong></div>
-          <div class="hud-item hud-time"><span class="hud-label">TIME</span><strong id="time">180</strong></div>
+          <div class="hud-item"><span class="hud-label">得分</span><strong id="score">000000</strong></div>
+          <div class="hud-item"><span class="hud-label">金币</span><strong><span class="coin-mini">●</span> <span id="coins">00</span></strong></div>
+          <div class="hud-item"><span class="hud-label">生命</span><strong id="lives">♥♥♥</strong></div>
+          <div class="hud-item hud-time"><span class="hud-label">时间</span><strong id="time">180</strong></div>
           <button class="reset-button" id="resetButton" type="button">重开这一局 ↻</button>
         </div>
 
@@ -43,7 +46,7 @@
           <canvas id="gameCanvas" width="960" height="540" aria-label="砖块冒险游戏画面"></canvas>
           <div class="game-overlay" id="startOverlay">
             <div class="overlay-panel">
-              <span class="pixel-badge">WORLD 01 · 1-1</span>
+              <span class="pixel-badge">世界 01 · 1-1</span>
               <h3>准备好了吗？</h3>
               <p>把角色送到终点旗帜。砖块下面藏着惊喜。</p>
               <button class="primary-button" id="startButton" type="button">开始冒险 <span>→</span></button>
@@ -52,7 +55,7 @@
           </div>
           <div class="game-overlay is-hidden" id="resultOverlay">
             <div class="overlay-panel">
-              <span class="pixel-badge" id="resultBadge">LEVEL CLEAR</span>
+              <span class="pixel-badge" id="resultBadge">闯关成功</span>
               <h3 id="resultTitle">漂亮过关！</h3>
               <p id="resultCopy">你把这一关跑完了。</p>
               <button class="primary-button" id="resultButton" type="button">再玩一次 <span>↻</span></button>
@@ -61,7 +64,7 @@
         </div>
 
         <div class="game-footer">
-          <div class="controls-note"><span class="key">←</span><span class="key">→</span><span>移动</span><span class="key key-wide">SPACE</span><span>跳跃</span></div>
+          <div class="controls-note"><span class="key">←</span><span class="key">→</span><span>移动</span><span class="key key-wide">空格</span><span>跳跃</span></div>
           <p>提示：连续顶问号箱，会让隐藏金币跳出来。</p>
         </div>
 
@@ -80,6 +83,6 @@
 
     <footer class="page-footer"><span>一个小小的浏览器实验</span><a href="../">北京阳明九哈科技 ↗</a></footer>
   </div>
-  <script src="game.js"></script>
+  <script src="game.js?v=2"></script>
 </body>
 </html>

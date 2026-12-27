@@ -292,3 +292,15 @@ footer nav { gap: 18px; font-size: 14px; flex-wrap: wrap; }
   html { scroll-behavior: auto; }
   * { transition: none !important; }
 }
+
+/* Equal CN/EN content and a dedicated AI practice route. */
+.wide { gap: clamp(16px, 2vw, 34px); }
+.wide > a { white-space: nowrap; }
+.actions { gap: 17px; flex-shrink: 0; }
+.practice-button { background: var(--mint); }
+.quote { grid-template-columns: 1fr; }
+.quote p:lang(en) { font-family: var(--serif); }
+html:lang(zh-CN) .hello, html:lang(zh-CN) .script { font: 650 clamp(22px,2vw,30px)/1.3 var(--serif); }
+@media (max-width: 1200px) { .wide { display: none; } .menu { display: block; } .menu summary { display: grid; place-items: center; width: 42px; height: 44px; } .menu i, .menu i::after { display: block; height: 2px; background: var(--ink); border-radius: 4px; width: 23px; } .menu i { margin-top: -7px; } .menu i::after { content: ""; margin-top: 7px; } .menu nav { position: absolute; inset: 95% 0 auto; padding: 18px 25px; max-height: calc(100dvh - 90px); overflow: auto; background: var(--paper); border: 1.5px solid; border-radius: 22px; } .menu nav a { display: block; padding: 11px 0; } }
+@media (max-width: 740px) { .actions { gap: 9px; } .menu summary { width: 32px; } .practice-button { flex: 0 1 auto; } }
+@media (max-width: 440px) { .talk { display: none; } }
